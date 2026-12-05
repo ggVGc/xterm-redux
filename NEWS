@@ -1,0 +1,29 @@
+The NEWS file was generated from xterm.log.html, which serves as the changelog
+for xterm.
+--------------------------------------------------------------------------------
+                            Patch #413 - 2026/12/01
+
+     * improve   compliance   with   ECMA-48   section  9,  in  particular
+       supplementing  the  parser  table improvements from patch #171 with
+       changes to program logic, e.g., in parsing OSC strings.
+     * improve  reports  for  format/modify  keys  by omitting the default
+       value, i.e., the initial value set by resources.
+     * correct final-character for XTQFMTKEYS response in DECRQSS.
+     * add formatKeyboard resource which was omitted in patch #398.
+     * correct   documented  prefix  for  XTQFMTKEYS  (report/analysis  by
+       Torrekie Gen).
+     * fix  off-by-one  in  DECSLPP  response for DECRQSS (report by Brian
+       Pence)
+     * improve   underlining   by   treating  it  as  a  special  case  of
+       line-drawing.  If  the line-drawing option is not selected, use the
+       font's  underscore  character, offset for readability. Add resource
+       lineWidth   to  override  the  fontsize-based  computation  of  the
+       line-drawing character width (Debian #1151946).
+     * fix  a  regression in patch #411 in which selecting text interfered
+       with  repainting  the screen after deleting a line (report/testcase
+       by Jan Engelhardt).
+     * add   resource   marginOptions   and   control  sequence  to  allow
+       applications    to    enable/disable    differences    in   xterm's
+       carriage-return  behavior  with  left/right margins to more closely
+       match DEC 070.
+
